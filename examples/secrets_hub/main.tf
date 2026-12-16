@@ -34,7 +34,7 @@ provider "idsec" {
 # custom role at the root management group). Apply once per tenant.
 module "cce_azure_shared" {
   source  = "cyberark/cce-commons/azure"
-  version = "0.8.2"
+  version = "0.9.0"
 
   entra_id = var.entra_id
 
@@ -45,13 +45,14 @@ module "cce_azure_shared" {
 
 module "cce_azure_management_group" {
   source  = "cyberark/cce-management-group/azure"
-  version = "0.7.0"
+  version = "0.8.0"
 
   entra_id            = var.entra_id
   management_group_id = var.management_group_id
 
   secrets_hub = {
-    enable           = true
-    shared_resources = module.cce_azure_shared.secrets_hub
+    enable                = true
+    shared_resources      = module.cce_azure_shared.secrets_hub
+    create_stores_enabled = true # Create all secret stores in an enabled state in Secrets Hub
   }
 }

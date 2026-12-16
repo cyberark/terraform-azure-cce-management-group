@@ -22,7 +22,7 @@ locals {
 # Update the commons module to the release that matches this module before applying.
 locals {
   sca_service_version         = "0.0.4"
-  secrets_hub_service_version = "0.0.3"
+  secrets_hub_service_version = "0.0.4"
   cds_service_version         = "2.1.1"
 }
 
@@ -131,6 +131,7 @@ resource "idsec_cce_azure_management_group" "create_management_group" {
               identity_trusted_username = var.secrets_hub.shared_resources.identity_trusted_username
             }
           ]
+          createStoresEnabled = var.secrets_hub.create_stores_enabled
         }
       }
     ] : [],
